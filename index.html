@@ -1076,76 +1076,91 @@
       .lb-footer-center { padding-bottom: 80px; }
     }
 
-    /* Bonus Pop-up */
-    .bonus-popup {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.9);
-      background: #fff;
-      padding: 30px;
-      border-radius: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-      z-index: 1000;
+    /* Modal */
+    .lb-modal {
+      position: fixed; inset: 0; z-index: 1000;
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .lb-modal.is-open { display: flex; }
+
+    .lb-modal__overlay {
+      position: absolute; inset: 0;
+      background: rgba(9, 9, 28, 0.65);
+    }
+
+    .lb-modal__card {
+      position: relative; z-index: 1;
+      width: min(420px, 100%);
+      border-radius: 28px;
+      padding: 32px 28px 28px;
+      background: linear-gradient(160deg, #0056B3 0%, #004494 55%, #003366 100%);
+      color: var(--lb-c-FFFFFF);
       text-align: center;
-      max-width: 400px;
-      width: 90%;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-      border: 2px solid var(--lb-c-2589FF);
+      box-shadow: 0 20px 50px rgba(9, 9, 28, 0.35), 0 0 36px rgba(0, 86, 179, 0.30);
     }
-    .bonus-popup.active {
-      opacity: 1;
-      visibility: visible;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    .bonus-popup__close {
-      position: absolute;
-      top: 10px;
-      right: 15px;
-      font-size: 24px;
+
+    .lb-modal__close {
+      position: absolute; top: 12px; right: 14px;
+      width: 36px; height: 36px;
+      border: 0; border-radius: 50%;
+      background: rgba(9, 9, 28, 0.25);
+      color: #fff;
+      font-size: 22px; line-height: 1;
       cursor: pointer;
-      color: #888;
     }
-    .bonus-popup__title {
+
+    .lb-modal__eyebrow {
+      margin: 0 0 10px;
+      font-family: var(--lb-font-body);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .lb-modal__title {
+      margin: 0 0 12px;
       font-family: var(--lb-font-display);
-      font-size: 24px;
-      color: var(--lb-c-2589FF);
-      margin-bottom: 10px;
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
     }
-    .bonus-popup__text {
-      font-size: 16px;
-      color: var(--lb-c-25475C);
-      margin-bottom: 20px;
+
+    .lb-modal__text {
+      margin: 0 0 22px;
+      font-family: var(--lb-font-body);
+      font-size: 15px;
+      line-height: 1.45;
     }
-    .bonus-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.6);
-      z-index: 999;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
+
+    .lb-modal__btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 46px;
+      padding: 0 28px;
+      border-radius: 999px;
+      background: var(--lb-c-06060C);
+      color: var(--lb-c-FFFFFF);
+      font-family: var(--lb-font-body);
+      font-size: 15px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
-    .bonus-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
+    .lb-modal__btn:hover { transform: translateY(-1px); filter: brightness(1.15); }
+    
+    /* Sticky Bar */
+    .lb-stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:900;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:#06060C;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s ease,opacity .25s ease}
+    .lb-stick[hidden]{display:flex!important;transform:translateY(140%);opacity:0;pointer-events:none}
+    .lb-stick__txt{flex:1;color:#fff;font-size:14px;font-weight:700;line-height:1.25}.lb-stick__txt span{display:block;color:#9BB8E8;font-weight:500;font-size:12px}
+    .lb-stick__btn{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;background:#0056B3;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+    @media(min-width:900px){.lb-stick{display:none!important}}
   </style>
 </head>
 
 <body>
   <div class="page-bg" aria-hidden="true"></div>
-
-  <!-- Bonus Pop-up -->
-  <div class="bonus-overlay" id="bonusOverlay"></div>
-  <div class="bonus-popup" id="bonusPopup">
-    <span class="bonus-popup__close" id="closeBonus">&times;</span>
-    <h3 class="bonus-popup__title">Твой Бонус Готов!</h3>
-    <p class="bonus-popup__text">Забирай <strong>500%</strong> на первый депозит и <strong>250 FS</strong> прямо сейчас.</p>
-    <a href="https://megaplay333.xyz/5f7Aw7" class="lb-hero-welcome__btn lb-hero-welcome__btn--fill" style="width: 100%;">Забрать Бонус</a>
-  </div>
 
   <div class="page">
     <!-- ═══ Шапка ═══ -->
@@ -1393,47 +1408,84 @@
     <a href="https://megaplay333.xyz/5f7Aw7" rel="nofollow sponsored">Играть</a>
   </div>
 
+  <!-- ═══ Модалка · Бонус · автоопен 5с ═══ -->
+  <div class="lb-modal" data-lb-modal id="lb-bonus-modal">
+    <div class="lb-modal__overlay" data-lb-modal-close></div>
+    <div class="lb-modal__card" role="dialog" aria-modal="true" aria-labelledby="lb-bonus-title">
+      <button class="lb-modal__close" type="button" aria-label="Закрыть" data-lb-modal-close>×</button>
+      <p class="lb-modal__eyebrow">Бонус для новых игроков</p>
+      <h2 class="lb-modal__title" id="lb-bonus-title">+500% и 250 FS</h2>
+      <p class="lb-modal__text">Зарегистрируйтесь в Lucky Bear и пополните счёт — приветственный пакет активируется в кассе, фриспины начислятся сразу.</p>
+      <a class="lb-modal__btn" href="https://megaplay333.xyz/5f7Aw7" title="Забрать бонус Lucky Bear">Забрать бонус</a>
+    </div>
+  </div>
+
   <script>
-    (function() {
-      'use strict';
-      
-      // Bonus Popup Logic
-      const bonusPopup = document.getElementById('bonusPopup');
-      const bonusOverlay = document.getElementById('bonusOverlay');
-      const closeBonus = document.getElementById('closeBonus');
+    (function () {
+      var YM = 114791943, REF = "megaplay333.xyz/5f7Aw7";
+      function goal(name) { if (window.ym) try { ym(YM, "reachGoal", name); } catch (e) {} }
 
-      setTimeout(() => {
-        if (!localStorage.getItem('bonusSeen')) {
-          bonusPopup.classList.add('active');
-          bonusOverlay.classList.add('active');
+      var shown = 0, timer = null, started = Date.now();
+      function isOpen(modal) { return modal.classList.contains("is-open"); }
+      function openModal(modal) {
+        if (isOpen(modal)) return;
+        if (modal.id === "lb-bonus-modal") { if (shown >= 3) return; shown++; goal("bait_show"); }
+        modal.classList.add("is-open");
+      }
+      function closeModal(modal) {
+        if (!isOpen(modal)) return;
+        modal.classList.remove("is-open");
+        if (modal.id === "lb-bonus-modal" && shown < 3) {
+          clearTimeout(timer);
+          timer = setTimeout(function () { openModal(modal); }, shown < 2 ? 60000 : 150000);
         }
-      }, 3000);
-
-      function closeBonusPopup() {
-        bonusPopup.classList.remove('active');
-        bonusOverlay.classList.remove('active');
-        localStorage.setItem('bonusSeen', 'true');
       }
 
-      if (closeBonus) closeBonus.addEventListener('click', closeBonusPopup);
-      if (bonusOverlay) bonusOverlay.addEventListener('click', closeBonusPopup);
+      document.querySelectorAll("[data-lb-modal]").forEach(function (modal) {
+        modal.querySelectorAll("[data-lb-modal-close]").forEach(function (el) {
+          el.addEventListener("click", function () { closeModal(modal); });
+        });
+      });
 
-      // Animation Observer
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") document.querySelectorAll(".lb-modal.is-open").forEach(closeModal);
+      });
+
+      var auto = document.getElementById("lb-bonus-modal");
+      if (auto && auto.getAttribute("data-lb-modal-auto") !== "off") {
+        setTimeout(function () { openModal(auto); }, 5000);
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible" && Date.now() - started > 20000 && shown < 3) {
+            setTimeout(function () { openModal(auto); }, 900);
           }
         });
-      }, { threshold: 0.1 });
+      }
 
-      document.querySelectorAll('.lb-adv-dark__card, .lb-bonus-light__step, .hub a').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-        observer.observe(el);
-      });
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a || a.href.indexOf(REF) < 0) return;
+        goal(a.closest(".lb-modal") ? "bait_click" : "ref_click");
+      }, true);
+
+      var st = document.createElement("style");
+      st.textContent = ".lb-stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:900;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:#06060C;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s ease,opacity .25s ease}"
+        + ".lb-stick[hidden]{display:flex!important;transform:translateY(140%);opacity:0;pointer-events:none}"
+        + ".lb-stick__txt{flex:1;color:#fff;font-size:14px;font-weight:700;line-height:1.25}.lb-stick__txt span{display:block;color:#9BB8E8;font-weight:500;font-size:12px}"
+        + ".lb-stick__btn{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;background:#0056B3;color:#fff;font-weight:700;font-size:15px;text-decoration:none}"
+        + "@media(min-width:900px){.lb-stick{display:none!important}}";
+      document.head.appendChild(st);
+      var bar = document.createElement("div");
+      bar.className = "lb-stick"; bar.hidden = true;
+      bar.innerHTML = '<div class="lb-stick__txt">+500% и 250 FS<span>Бонус новым игрокам Lucky Bear</span></div>'
+        + '<a class="lb-stick__btn" href="https://' + REF + '">Играть</a>';
+      document.body.appendChild(bar);
+      function onScroll() { bar.hidden = window.scrollY < window.innerHeight * 0.8; }
+      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+      window.lbOpenModal = function (id) {
+        var modal = document.getElementById(id);
+        if (modal) openModal(modal);
+      };
     })();
   </script>
 
